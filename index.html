@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Portfolio Website</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:ital,wght@1,700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Roboto', sans-serif;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      background: #f5f5f5;
+      color: #333;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+    header .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+    nav ul li {
+      margin: 0 15px;
+      position: relative;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      left: 0;
+      bottom: -5px;
+      background-color: #ff4081;
+      transition: width 0.3s;
+    }
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+     background-image: url("https://images.pexels.com/photos/220072/pexels-photo-220072.jpeg");
+     background-repeat: no-repeat;
+    background-size: 100% 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+    }
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+    .hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 2px solid #fff;
+      width: 0;
+      animation: typing 4s steps(30,end) forwards, blink 0.7s infinite;
+    }
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 24ch }
+    }
+    @keyframes blink {
+      50% { border-color: transparent }
+    }
+    .hero button {
+      margin-top: 30px;
+      padding: 15px 30px;
+      background: #fff;
+      color: #333;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    .hero button:after {
+      content: "";
+      position: absolute;
+      background: rgba(255,255,255,0.5);
+      border-radius: 50%;
+      width: 100px;
+      height: 100px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%,-50%) scale(0);
+      opacity: 0;
+      transition: transform 0.5s, opacity 0.5s;
+    }
+    .hero button:active:after {
+      transform: translate(-50%,-50%) scale(2);
+      opacity: 1;
+      transition: 0s;
+    }
+    /* Portfolio */
+    .portfolio {
+      padding: 70px 50px;
+      text-align: center;
+    }
+    .portfolio h2 {
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 40px;
+      font-size: 32px;
+    }
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 20px;
+    }
+    .project-card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .project-card img {
+      width: 100%;
+      display: block;
+      transition: transform 0.3s;
+    }
+    .project-card:hover img {
+      transform: scale(1.1);
+    }
+    .project-info {
+      position: absolute;
+      bottom: -100%;
+      left: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.7);
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+      transition: bottom 0.3s;
+    }
+    .project-card:hover .project-info {
+      bottom: 0;
+    }
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    /* Services */
+    .services {
+      padding: 70px 50px;
+      text-align: center;
+      background: #fafafa;
+    }
+    .services h2 {
+      margin-bottom: 40px;
+      font-size: 32px;
+    }
+    .service-icons {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+    }
+    .icon {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #2196f3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      font-size: 40px;
+      transition: transform 1s, background 0.5s;
+    }
+    .icon:hover {
+      transform: rotate(360deg);
+      background: #ff4081;
+    }
+    /* Testimonials */
+    .testimonials {
+      padding: 70px 50px;
+      text-align: center;
+    }
+    .testimonial-box {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #fff;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1s ease;
+    }
+    .testimonial-box.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Contact */
+    .contact {
+      padding: 70px 50px;
+      background: #fafafa;
+      text-align: center;
+    }
+    .contact form {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .contact input, .contact textarea {
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    .contact button {
+      padding: 15px;
+      background: #2196f3;
+      border: none;
+      border-radius: 5px;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      transition: box-shadow 0.3s;
+    }
+    .contact button:hover {
+      box-shadow: 0 0 15px #00f, 0 0 30px #0ff;
+    }
+    .shake {
+      animation: shake 0.5s;
+    }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    #ladki{
+        border-radius:100%;
+        width:180px;
+        height:auto;
+    }
+    /* Footer */
+    footer {
+      background: #333;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    .social-icons {
+      margin-top: 10px;
+    }
+    .social-icons i {
+      margin: 0 10px;
+      font-size: 20px;
+      display: inline-block;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .social-icons i:hover {
+      animation: bounce 0.5s;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">MyPortfolio</div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <img id="ladki"src="https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L2stczIxLXNhc2ktMDAxNy1sLWpvYjc4OC5wbmc.png">
+    <h1>Hi, I'm Shruti</h1>
+    <h2>Creative Web Designer</h2>
+    <button>Hire Me</button>
+  </section>
+
+  <section class="portfolio" id="portfolio">
+    <h2>My Work</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKup-vnbASM_l3P9R_SQOKljxGNtQRS620eg&s" alt="">
+        <div class="project-info">Project 1</div>
+      </div>
+      <div class="project-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSj2cXZknGT0sD1xbH_6skHU1yb7BLEUfot8Q&s" alt="">
+        <div class="project-info">Project 2</div>
+      </div>
+      <div class="project-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSe2GwSnBHMJToBd-eLWfuybICaj0AA5_Jcig&s" alt="">
+        <div class="project-info">Project 3</div>
+      </div>
+      <div class="project-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOyscGceLZ-DgV_HZHLSaJ_sBlZXV2AyPgyw&s" alt="">
+        <div class="project-info">Project 4</div>
+      </div>
+      <div class="project-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYJUFLbkv8Cac9_6np8K-J-KXyYwDCpr7Q5Q&s" alt="">
+        <div class="project-info">Project 5</div>
+      </div>
+      <div class="project-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGqbXXyD58FjkTg_7z_7gZ0BN7gQAY1FmjVg&s" alt="">
+        <div class="project-info">Project 6</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <h2>My Services</h2>
+    <div class="service-icons">
+      <div class="icon">💻</div>
+      <div class="icon">🎨</div>
+      <div class="icon">📱</div>
+    </div>
+  </section>
+
+  <section class="testimonials" id="about">
+    <h2>Testimonials</h2>
+    <div class="testimonial-box" id="testimonial">
+      <p>"Shruti transformed our website with creativity and precision. Highly recommended!"</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Contact Me</h2>
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Your Name">
+      <input type="email" id="email" placeholder="Your Email">
+      <textarea id="message" placeholder="Your Message"></textarea>
+      <button type="button" onclick="submitForm()">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 MyPortfolio | All rights reserved</p>
+    <div class="social-icons">
+      <i>🌐</i>
+      <i>🐦</i>
+      <i>📸</i>
+    </div>
+  </footer>
+
+  <script>
+    // Reveal testimonial on scroll
+    window.addEventListener("scroll", function(){
+      let testimonial = document.getElementById("testimonial");
+      let position = testimonial.getBoundingClientRect().top;
+      let screenPosition = window.innerHeight / 1.3;
+      if(position < screenPosition) {
+        testimonial.classList.add("visible");
+      }
+    });
+    // Contact form validation
+    function submitForm(){
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const message = document.getElementById("message").value;
+      const btn = document.querySelector(".contact button");
+      if(!name || !email || !message){
+        btn.classList.add("shake");
+        setTimeout(()=>btn.classList.remove("shake"),500);
+      } else {
+        alert("Message Sent!");
+      }
+    }
+  </script>
+</body>
+</html>
